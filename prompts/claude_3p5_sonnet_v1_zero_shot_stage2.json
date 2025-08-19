@@ -1,0 +1,13 @@
+{
+  "model": "us.anthropic.claude-3-5-sonnet-20240620-v1:0",
+  "messages": [
+    {
+      "role": "system",
+      "content": "Your input fields are:\n1. `conversation` (str): Transcript of a doctor-patient conversation\n2. `is_dictation_present` (str): Whether dictated utterances are present in the conversation\n3. `reasoning` (str): Reasoning for the presence or absence of dictated utterances\n\nYour output fields are:\n1. `dictated_utterances` (str): Extracted dictated utterances\n\nAll interactions will be structured in the following way, with the appropriate values filled in.\n\n[[ ## conversation ## ]]\n{conversation}\n\n[[ ## is_dictation_present ## ]]\n{is_dictation_present}\n\n[[ ## reasoning ## ]]\n{reasoning}\n\n[[ ## dictated_utterances ## ]]\n{dictated_utterances}\n\n[[ ## completed ## ]]\n\nIn adhering to this structure, your objective is: \n        Given a medical conversation transcript and information about whether dictation is present, extract any dictated utterances made by the doctor. Dictated utterances are statements where the doctor is speaking to document the encounter rather than directly addressing the patient. These often have a more formal tone, use medical terminology, and may appear as summary statements or documentation of findings. If the previous analysis indicates no dictation is present, confirm this absence. Present the extracted dictations as plain text without quotation marks, numbers, or bullet points. Focus only on utterances that are clearly meant for medical documentation purposes, not regular conversational exchanges between the doctor and patient."
+    },
+    {
+      "role": "user",
+      "content": "[[ ## conversation ## ]]\n{{dummy_conversation}}\n\n[[ ## is_dictation_present ## ]]\n{{dummy_is_dictation_present}}\n\n[[ ## reasoning ## ]]\n{{dummy_reasoning}}\n\nRespond with the corresponding output fields, starting with the field `[[ ## dictated_utterances ## ]]`, and then ending with the marker for `[[ ## completed ## ]]`."
+    }
+  ]
+}

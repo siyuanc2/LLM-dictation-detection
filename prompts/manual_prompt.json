@@ -1,0 +1,9 @@
+{
+    "model": "us.anthropic.claude-3-5-sonnet-20240620-v1:0",
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYour task is to process a transcript from a recorded medical encounter and extract only the dictations made by the doctor. Dictations are specific utterances where the doctor is recording medical information for the patient's record, without engaging in conversation with the patient. These could include details from the physical examination, history of present illness, assessment, diagnosis, and treatment plan.\nTranscript:\n<text>\n{{dummy_conversation}}\n</text>\nInstructions for Identifying Dictation:\nDictations can only be made by the doctor.\nDictations are formal statements of medical facts, not casual conversation.\nThey are typically not directed towards the patient and do not expect a response.\nDictations are intended to be transcribed verbatim into the patient's medical record.\nExclude any utterances that are conversational, questions, or commands directed at the patient.\nFocus on extracting utterances that contain key medical information such as patient's age, sex, family history, pre-existing conditions, and examination results.\nOutput Format:\nDo not include any conversation or interactions between the doctor and the patient.\nCopy the spoken utterances without any change. Do not convert numeric words to digits.\nNo additional explanation is required.\nIf there are no dictations present in the transcript, do not output anything as the cleaned text.\nPlease output the cleaned text in between <output></output> tags, do not use any numbered or bullet lists.\n"
+      }
+    ]
+  }
